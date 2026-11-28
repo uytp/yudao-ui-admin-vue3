@@ -9,6 +9,7 @@ export interface AccountVO {
   sort: number // 排序
   defaultStatus: boolean // 是否默认
   name: string // 账户名称
+  fmsSubjectId?: number // 对应FMS银行存款/现金类科目编号；为空则该账户下的收付款单无法生成凭证
 }
 
 // ERP 结算账户 API

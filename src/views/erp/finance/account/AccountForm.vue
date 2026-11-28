@@ -30,6 +30,23 @@
       <el-form-item label="排序" prop="sort">
         <el-input v-model="formData.sort" placeholder="请输入排序" />
       </el-form-item>
+      <el-form-item label="对应FMS科目" prop="fmsSubjectId">
+        <el-select
+          v-model="formData.fmsSubjectId"
+          placeholder="未绑定则该账户下的收付款单无法生成FMS凭证"
+          clearable
+          filterable
+          style="width: 100%"
+        >
+          <el-option
+            v-for="subject in fmsSubjectOptions"
+            :key="subject.id"
+            :label="`${subject.code} ${subject.name}`"
+            :value="subject.id"
+          />
+        </el-select>
+        <div v-if="!fmsAccountSetId" class="el-form-item__description">尚未配置进销存默认记账账套，暂无法选择科目，请先到 FMS 财务参数里配置</div>
+      </el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -40,6 +57,7 @@
 <script setup lang="ts">
 import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { AccountApi, AccountVO } from '@/api/erp/finance/account'
+import { getFmsIntegrationHelper, ErpFmsIntegrationSubjectVO } from '@/api/erp/finance/integration'
 
 /** ERP 结算 表单 */
 defineOptions({ name: 'AccountForm' })
@@ -58,7 +76,8 @@ const formData = ref({
   remark: undefined,
   status: undefined,
   sort: undefined,
-  defaultStatus: undefined
+  defaultStatus: undefined,
+  fmsSubjectId: undefined
 })
 const formRules = reactive({
   name: [{ required: true, message: '名称不能为空', trigger: 'blur' }],
@@ -66,6 +85,8 @@ const formRules = reactive({
   sort: [{ required: true, message: '排序不能为空', trigger: 'blur' }]
 })
 const formRef = ref() // 表单 Ref
+const fmsSubjectOptions = ref<ErpFmsIntegrationSubjectVO[]>([]) // FMS 科目下拉选项
+const fmsAccountSetId = ref<number>() // 进销存默认记账账套编号（未配置时为空）
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -82,6 +103,7 @@ const open = async (type: string, id?: number) => {
       formLoading.value = false
     }
   }
+  await getFmsSubjectOptions()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -118,8 +140,16 @@ const resetForm = () => {
     remark: undefined,
     status: undefined,
     sort: undefined,
-    defaultStatus: undefined
+    defaultStatus: undefined,
+    fmsSubjectId: undefined
   }
   formRef.value?.resetFields()
+}
+
+/** 获得 FMS 科目下拉选项（对应FMS科目映射用） */
+const getFmsSubjectOptions = async () => {
+  const data = await getFmsIntegrationHelper()
+  fmsAccountSetId.value = data.accountSetId
+  fmsSubjectOptions.value = data.subjects || []
 }
 </script>

@@ -37,6 +37,23 @@
           </el-radio>
         </el-radio-group>
       </el-form-item>
+      <el-form-item label="对应FMS存货科目" prop="fmsInventorySubjectId">
+        <el-select
+          v-model="formData.fmsInventorySubjectId"
+          placeholder="未配置则使用财务参数里的全局默认存货科目"
+          clearable
+          filterable
+          style="width: 100%"
+        >
+          <el-option
+            v-for="subject in fmsSubjectOptions"
+            :key="subject.id"
+            :label="`${subject.code} ${subject.name}`"
+            :value="subject.id"
+          />
+        </el-select>
+        <div v-if="!fmsAccountSetId" class="el-form-item__description">尚未配置进销存默认记账账套，暂无法选择科目，请先到 FMS 财务参数里配置</div>
+      </el-form-item>
     </el-form>
     <template #footer>
       <el-button @click="submitForm" type="primary" :disabled="formLoading">确 定</el-button>
@@ -49,6 +66,7 @@ import { getIntDictOptions, DICT_TYPE } from '@/utils/dict'
 import { ProductCategoryApi, ProductCategoryVO } from '@/api/erp/product/category'
 import { defaultProps, handleTree } from '@/utils/tree'
 import { CommonStatusEnum } from '@/utils/constants'
+import { getFmsIntegrationHelper, ErpFmsIntegrationSubjectVO } from '@/api/erp/finance/integration'
 
 /** ERP 产品分类 表单 */
 defineOptions({ name: 'ProductCategoryForm' })
@@ -66,7 +84,8 @@ const formData = ref({
   name: undefined,
   code: undefined,
   sort: undefined,
-  status: CommonStatusEnum.ENABLE
+  status: CommonStatusEnum.ENABLE,
+  fmsInventorySubjectId: undefined
 })
 const formRules = reactive({
   parentId: [{ required: true, message: '上级编号不能为空', trigger: 'blur' }],
@@ -77,6 +96,8 @@ const formRules = reactive({
 })
 const formRef = ref() // 表单 Ref
 const productCategoryTree = ref() // 树形结构
+const fmsSubjectOptions = ref<ErpFmsIntegrationSubjectVO[]>([]) // FMS 科目下拉选项
+const fmsAccountSetId = ref<number>() // 进销存默认记账账套编号（未配置时为空）
 
 /** 打开弹窗 */
 const open = async (type: string, id?: number) => {
@@ -94,6 +115,7 @@ const open = async (type: string, id?: number) => {
     }
   }
   await getProductCategoryTree()
+  await getFmsSubjectOptions()
 }
 defineExpose({ open }) // 提供 open 方法，用于打开弹窗
 
@@ -129,7 +151,8 @@ const resetForm = () => {
     name: undefined,
     code: undefined,
     sort: undefined,
-    status: CommonStatusEnum.ENABLE
+    status: CommonStatusEnum.ENABLE,
+    fmsInventorySubjectId: undefined
   }
   formRef.value?.resetFields()
 }
@@ -141,5 +164,12 @@ const getProductCategoryTree = async () => {
   const root: Tree = { id: 0, name: '顶级产品分类', children: [] }
   root.children = handleTree(data, 'id', 'parentId')
   productCategoryTree.value.push(root)
+}
+
+/** 获得 FMS 科目下拉选项（对应FMS存货科目映射用） */
+const getFmsSubjectOptions = async () => {
+  const data = await getFmsIntegrationHelper()
+  fmsAccountSetId.value = data.accountSetId
+  fmsSubjectOptions.value = data.subjects || []
 }
 </script>

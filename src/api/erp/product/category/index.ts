@@ -8,6 +8,7 @@ export interface ProductCategoryVO {
   code: string // 分类编码
   sort: number // 分类排序
   status: number // 开启状态
+  fmsInventorySubjectId?: number // 对应FMS存货类科目编号；为空则使用财务参数里的全局默认存货科目
 }
 
 // ERP 产品分类 API

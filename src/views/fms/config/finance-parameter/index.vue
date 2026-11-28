@@ -112,6 +112,75 @@
             保存
           </el-button>
         </el-form-item>
+
+      <section class="mb-28px">
+        <el-divider content-position="left">ERP联动设置</el-divider>
+        <el-form-item label="自动生成凭证">
+          <el-checkbox v-model="erpSettingData.erpAutoVoucherEnabled">
+            ERP单据审核通过后自动生成FMS记账凭证
+          </el-checkbox>
+        </el-form-item>
+        <el-form-item label="进销存记账账套">
+          <el-select
+            v-model="erpSettingData.defaultBusinessAccountSetId"
+            placeholder="未配置时ERP单据审核会报错，无法生成凭证"
+            clearable
+            class="w-320px! max-w-full"
+          >
+            <el-option
+              v-for="item in allAccountSetOptions"
+              :key="item.id"
+              :label="item.companyName"
+              :value="item.id"
+            />
+          </el-select>
+          <div class="el-form-item__description">ERP没有账套概念，只按租户归属，这里指定ERP单据记账时使用哪个账套</div>
+        </el-form-item>
+        <el-form-item label="默认存货科目">
+          <el-select
+            v-model="erpSettingData.erpDefaultInventorySubjectId"
+            placeholder="产品分类未单独配置存货科目时回退使用"
+            clearable
+            filterable
+            class="w-320px! max-w-full"
+          >
+            <el-option v-for="s in subjectOptions" :key="s.id" :label="`${s.code} ${s.name}`" :value="s.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="默认收入科目">
+          <el-select
+            v-model="erpSettingData.erpDefaultIncomeSubjectId"
+            placeholder="销售出库生成凭证的收入分录使用"
+            clearable
+            filterable
+            class="w-320px! max-w-full"
+          >
+            <el-option v-for="s in subjectOptions" :key="s.id" :label="`${s.code} ${s.name}`" :value="s.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item label="现金折扣科目">
+          <el-select
+            v-model="erpSettingData.erpDefaultCashDiscountSubjectId"
+            placeholder="付款单/收款单存在优惠金额时使用"
+            clearable
+            filterable
+            class="w-320px! max-w-full"
+          >
+            <el-option v-for="s in subjectOptions" :key="s.id" :label="`${s.code} ${s.name}`" :value="s.id" />
+          </el-select>
+        </el-form-item>
+        <el-form-item>
+          <el-button
+            type="primary"
+            :loading="erpSettingSubmitLoading"
+            @click="submitErpSetting"
+            v-hasPermi="['fms:config:finance-parameter:update']"
+            v-if="fmsStore.isAccountSetWritable"
+          >
+            保存ERP联动设置
+          </el-button>
+        </el-form-item>
+      </section>
       </template>
       <el-alert
         v-else
@@ -137,6 +206,9 @@ import { FmsCurrencyApi } from '@/api/fms/config/currency'
 import type { FmsCurrencyVO } from '@/api/fms/config/currency'
 import { FmsFinanceParameterApi } from '@/api/fms/config/finance-parameter'
 import type { FmsFinanceParameterVO } from '@/api/fms/config/finance-parameter'
+import type { FmsErpIntegrationSettingVO } from '@/api/fms/config/finance-parameter'
+import { getSubjectSimpleList } from '@/api/fms/config/subject'
+import type { FmsSubjectVO } from '@/api/fms/config/subject'
 import { useFmsStore } from '@/views/fms/store/fms'
 import {
   FMS_ACCOUNTING_STANDARD_OPTIONS,
@@ -170,6 +242,10 @@ const financeParameter = ref<FmsFinanceParameterVO>() // 财务参数
 const originalLevel = ref(FMS_DEFAULT_SUBJECT_LEVEL) // 原科目级次
 const originalRules = ref(parseSubjectCodeRules(FMS_DEFAULT_SUBJECT_CODE_RULE)) // 原科目编码规则
 const formData = reactive<FinanceParameterFormData>(createEmptyFormData())
+const erpSettingData = reactive<Omit<FmsErpIntegrationSettingVO, 'accountSetId'>>(createEmptyErpSettingData())
+const erpSettingSubmitLoading = ref(false) // ERP联动设置提交按钮加载中
+const allAccountSetOptions = ref<FmsAccountSetVO[]>([]) // 全部账套列表（用于"进销存记账账套"下拉，可能跨账套引用）
+const subjectOptions = ref<FmsSubjectVO[]>([]) // 当前账套下的末级科目精简列表
 const formRules = reactive<FormRules<FinanceParameterFormData>>({
   standard: [{ required: true, message: '请选择会计制度', trigger: 'change' }],
   level: [{ required: true, message: '请选择科目级次', trigger: 'change' }],
@@ -193,16 +269,21 @@ async function getParameterData() {
     currency.value = undefined
     financeParameter.value = undefined
     resetFormData()
+    resetErpSettingData()
     return
   }
 
   loading.value = true
   try {
-    // 查询账套、财务参数和币别
-    const [accountSetData, financeParameterData, currencyList] = await Promise.all([
+    // 查询账套、财务参数、币别、ERP联动设置、全部账套列表、当前账套科目列表
+    const [accountSetData, financeParameterData, currencyList, erpSettingData2, allAccountSets, subjectList] =
+      await Promise.all([
       FmsAccountSetApi.getAccountSet(currentAccountSetId),
       FmsFinanceParameterApi.getFinanceParameter(currentAccountSetId),
-      FmsCurrencyApi.getCurrencySimpleList(currentAccountSetId)
+      FmsCurrencyApi.getCurrencySimpleList(currentAccountSetId),
+      FmsFinanceParameterApi.getErpIntegrationSetting(currentAccountSetId),
+      FmsAccountSetApi.getAccountSetList(),
+      getSubjectSimpleList(currentAccountSetId)
     ])
     if (accountSetId.value !== currentAccountSetId) return
 
@@ -210,6 +291,23 @@ async function getParameterData() {
     accountSet.value = accountSetData
     currency.value = currencyList.find((item) => item.id === accountSetData.currencyId)
     financeParameter.value = financeParameterData || undefined
+
+    // 更新 ERP 联动设置展示数据
+    allAccountSetOptions.value = allAccountSets
+    // 末级科目：没有被任何科目当作 parentId 引用的，就是末级
+    const parentIds = new Set(subjectList.map((s) => s.parentId).filter((id) => !!id))
+    subjectOptions.value = subjectList.filter((s) => !parentIds.has(s.id))
+    if (erpSettingData2) {
+      Object.assign(erpSettingData, {
+        erpAutoVoucherEnabled: erpSettingData2.erpAutoVoucherEnabled,
+        defaultBusinessAccountSetId: erpSettingData2.defaultBusinessAccountSetId,
+        erpDefaultInventorySubjectId: erpSettingData2.erpDefaultInventorySubjectId,
+        erpDefaultIncomeSubjectId: erpSettingData2.erpDefaultIncomeSubjectId,
+        erpDefaultCashDiscountSubjectId: erpSettingData2.erpDefaultCashDiscountSubjectId
+      })
+    } else {
+      resetErpSettingData()
+    }
 
     // 回显财务参数
     if (!financeParameterData) {
@@ -291,6 +389,38 @@ function createEmptyFormData(): FinanceParameterFormData {
     subjectCodeRules: parseSubjectCodeRules(FMS_DEFAULT_SUBJECT_CODE_RULE),
     ledgerBalanceMode: FMS_LEDGER_BALANCE_MODE.SAME_AS_SUBJECT,
     voucherReviewRequired: true
+  }
+}
+
+/** 创建 ERP 联动设置默认值 */
+function createEmptyErpSettingData(): Omit<FmsErpIntegrationSettingVO, 'accountSetId'> {
+  return {
+    erpAutoVoucherEnabled: false,
+    defaultBusinessAccountSetId: undefined,
+    erpDefaultInventorySubjectId: undefined,
+    erpDefaultIncomeSubjectId: undefined,
+    erpDefaultCashDiscountSubjectId: undefined
+  }
+}
+
+/** 重置 ERP 联动设置表单 */
+function resetErpSettingData() {
+  Object.assign(erpSettingData, createEmptyErpSettingData())
+}
+
+/** 提交 ERP 联动设置 */
+async function submitErpSetting() {
+  if (!accountSetId.value) return
+  erpSettingSubmitLoading.value = true
+  try {
+    await FmsFinanceParameterApi.updateErpIntegrationSetting({
+      accountSetId: accountSetId.value,
+      ...erpSettingData
+    })
+    message.success('ERP联动设置保存成功')
+    await getParameterData()
+  } finally {
+    erpSettingSubmitLoading.value = false
   }
 }
 
