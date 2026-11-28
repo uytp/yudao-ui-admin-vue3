@@ -169,6 +169,17 @@
             <el-option v-for="s in subjectOptions" :key="s.id" :label="`${s.code} ${s.name}`" :value="s.id" />
           </el-select>
         </el-form-item>
+        <el-form-item label="默认成本科目">
+          <el-select
+            v-model="erpSettingData.erpDefaultCostSubjectId"
+            placeholder="存货成本结转（全月一次加权平均法）时使用"
+            clearable
+            filterable
+            class="w-320px! max-w-full"
+          >
+            <el-option v-for="s in subjectOptions" :key="s.id" :label="`${s.code} ${s.name}`" :value="s.id" />
+          </el-select>
+        </el-form-item>
         <el-form-item>
           <el-button
             type="primary"
@@ -303,7 +314,8 @@ async function getParameterData() {
         defaultBusinessAccountSetId: erpSettingData2.defaultBusinessAccountSetId,
         erpDefaultInventorySubjectId: erpSettingData2.erpDefaultInventorySubjectId,
         erpDefaultIncomeSubjectId: erpSettingData2.erpDefaultIncomeSubjectId,
-        erpDefaultCashDiscountSubjectId: erpSettingData2.erpDefaultCashDiscountSubjectId
+        erpDefaultCashDiscountSubjectId: erpSettingData2.erpDefaultCashDiscountSubjectId,
+        erpDefaultCostSubjectId: erpSettingData2.erpDefaultCostSubjectId
       })
     } else {
       resetErpSettingData()
@@ -399,7 +411,8 @@ function createEmptyErpSettingData(): Omit<FmsErpIntegrationSettingVO, 'accountS
     defaultBusinessAccountSetId: undefined,
     erpDefaultInventorySubjectId: undefined,
     erpDefaultIncomeSubjectId: undefined,
-    erpDefaultCashDiscountSubjectId: undefined
+    erpDefaultCashDiscountSubjectId: undefined,
+    erpDefaultCostSubjectId: undefined
   }
 }
 

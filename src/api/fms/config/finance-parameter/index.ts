@@ -18,6 +18,7 @@ export interface FmsErpIntegrationSettingVO {
   erpDefaultInventorySubjectId?: number // 默认存货科目编号
   erpDefaultIncomeSubjectId?: number // 默认主营业务收入科目编号
   erpDefaultCashDiscountSubjectId?: number // 现金折扣默认科目编号
+  erpDefaultCostSubjectId?: number // 默认主营业务成本科目编号
 }
 
 // FMS 财务参数 API
