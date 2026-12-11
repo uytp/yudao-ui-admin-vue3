@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【统计】会员、商品、交易统计" url="https://doc.iocoder.cn/mall/statistics/" />
+  <doc-alert title="【统计】会员、商品、交易统计" url="" />
 
   <!-- 商品概览 -->
   <ProductSummary />

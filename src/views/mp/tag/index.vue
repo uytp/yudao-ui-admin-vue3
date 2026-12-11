@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="公众号标签" url="https://doc.iocoder.cn/mp/tag/" />
+  <doc-alert title="公众号标签" url="" />
 
   <!-- 搜索工作栏 -->
   <ContentWrap>

@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="AI PPT 生成" url="https://doc.iocoder.cn/ai/ppt/" />
+  <doc-alert title="AI PPT 生成" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

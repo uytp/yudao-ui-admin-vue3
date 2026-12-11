@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【薪资】月度工资、工资条" url="https://doc.iocoder.cn/hrm/salary/payroll/" />
+  <doc-alert title="【薪资】月度工资、工资条" url="" />
 
   <div v-if="accessible" v-loading="loading">
     <ContentWrap>

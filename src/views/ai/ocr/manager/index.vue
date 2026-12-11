@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="AI 图片识别" url="https://doc.iocoder.cn/ai/ocr/" />
+  <doc-alert title="AI 图片识别" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

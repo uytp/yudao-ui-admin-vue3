@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="UReport2 报表" url="https://doc.iocoder.cn/report/ureport/" />
+  <doc-alert title="UReport2 报表" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

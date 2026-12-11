@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="GoView 大屏" url="https://doc.iocoder.cn/report/screen/" />
+  <doc-alert title="GoView 大屏" url="" />
 
   <ContentWrap :bodyStyle="{ padding: '0px' }" class="!mb-0">
     <IFrame :src="src" />

@@ -58,14 +58,14 @@ const PUSH_MODES: {
     label: 'WebSocket 推送',
     description: '全双工长连接，适合双向通信和在线交互，使用 ping/pong 保持连接。',
     docText: 'WebSocket 文档',
-    docUrl: 'https://doc.iocoder.cn/websocket/'
+    docUrl: ''
   },
   {
     value: 'SSE',
     label: 'SSE 推送',
     description: '基于 HTTP 的服务端单向推送，适合通知类消息，EventSource 按 retry 自动重连。',
     docText: 'SSE 文档',
-    docUrl: 'https://doc.iocoder.cn/sse/' // SSE 文档待发布，发布后确认路径
+    docUrl: '' // SSE 文档待发布，发布后确认路径
   }
 ]
 const PUSH_MODE_KEY = 'yudao.push.mode' // 上次选择的推送方式

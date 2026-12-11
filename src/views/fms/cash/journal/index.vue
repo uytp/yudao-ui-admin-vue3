@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【出纳】出纳日记账" url="https://doc.iocoder.cn/fms/ledger/" />
+  <doc-alert title="【出纳】出纳日记账" url="" />
   <ContentWrap>
     <el-form class="-mb-15px" :inline="true" label-width="68px">
       <el-form-item label="会计期间">

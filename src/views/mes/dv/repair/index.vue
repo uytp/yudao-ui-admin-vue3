@@ -1,7 +1,7 @@
 <template>
   <doc-alert
     title="【设备】点检记录、保养记录、维修单"
-    url="https://doc.iocoder.cn/mes/dv/check-record/"
+    url=""
   />
 
   <ContentWrap>

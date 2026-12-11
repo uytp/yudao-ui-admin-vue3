@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【营销】商城装修" url="https://doc.iocoder.cn/mall/diy/" />
+  <doc-alert title="【营销】商城装修" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

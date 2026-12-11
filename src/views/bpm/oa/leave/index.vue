@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="审批接入（业务表单）" url="https://doc.iocoder.cn/bpm/use-business-form/" />
+  <doc-alert title="审批接入（业务表单）" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

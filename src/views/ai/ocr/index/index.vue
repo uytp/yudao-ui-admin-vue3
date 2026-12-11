@@ -4,7 +4,7 @@
   <div
     class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding))] flex flex-col overflow-hidden"
   >
-    <doc-alert title="AI 图片识别" url="https://doc.iocoder.cn/ai/ocr/" />
+    <doc-alert title="AI 图片识别" url="" />
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：输入（识别服务、图片、开始识别） -->
       <ContentWrap

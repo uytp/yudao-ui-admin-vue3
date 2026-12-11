@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="AI 视频生成" url="https://doc.iocoder.cn/ai/video/" />
+  <doc-alert title="AI 视频生成" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

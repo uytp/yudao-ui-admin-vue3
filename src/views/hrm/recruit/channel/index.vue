@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【招聘】招聘管理" url="https://doc.iocoder.cn/hrm/recruit/" />
+  <doc-alert title="【招聘】招聘管理" url="" />
 
   <!-- 搜索工作栏 -->
   <ContentWrap>

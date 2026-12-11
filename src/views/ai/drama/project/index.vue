@@ -1,6 +1,6 @@
 <!-- AI 短剧：项目列表、公开广场；新建、编辑项目跳转到独立路由的项目表单 -->
 <template>
-  <doc-alert title="AI 短剧制作" url="https://doc.iocoder.cn/ai/drama/" />
+  <doc-alert title="AI 短剧制作" url="" />
 
   <ContentWrap>
     <el-tabs v-model="activeTab" @tab-change="handleTabChange">

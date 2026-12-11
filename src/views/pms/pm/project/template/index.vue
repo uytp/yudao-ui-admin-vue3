@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【PMS】项目模板" url="https://doc.iocoder.cn/pms/pm/project/" />
+  <doc-alert title="【PMS】项目模板" url="" />
 
   <!-- 搜索 -->
   <ContentWrap>

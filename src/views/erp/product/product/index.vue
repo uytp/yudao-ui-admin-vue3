@@ -1,6 +1,6 @@
 <!-- ERP 产品列表 -->
 <template>
-  <doc-alert title="【产品】产品信息、分类、单位" url="https://doc.iocoder.cn/erp/product/" />
+  <doc-alert title="【产品】产品信息、分类、单位" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【流程】出差、费用报销" url="https://doc.iocoder.cn/oa/travel-reimbursement/" />
+  <doc-alert title="【流程】出差、费用报销" url="" />
   <!-- 搜索 -->
   <ContentWrap>
     <el-form

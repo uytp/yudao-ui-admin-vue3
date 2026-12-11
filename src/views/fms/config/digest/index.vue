@@ -1,7 +1,7 @@
 <template>
   <doc-alert
     title="【设置】凭证字、常用摘要、凭证模板"
-    url="https://doc.iocoder.cn/fms/config/voucher/"
+    url=""
   />
   <!-- 操作工作栏 -->
   <ContentWrap>

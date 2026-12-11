@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="SSE 实时推送" url="https://doc.iocoder.cn/sse/" />
+  <doc-alert title="SSE 实时推送" url="" />
 
   <!-- 状态栏 -->
   <el-card shadow="never" class="mb-12px">

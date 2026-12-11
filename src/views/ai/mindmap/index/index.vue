@@ -1,6 +1,6 @@
 <template>
   <div class="absolute top-0 left-0 right-0 bottom-0 flex flex-col">
-    <doc-alert title="AI 思维导图" url="https://doc.iocoder.cn/ai/mindmap/" />
+    <doc-alert title="AI 思维导图" url="" />
     <div class="min-h-0 flex flex-1 gap-16px">
       <!--表单区域-->
       <div class="h-full w-380px flex-shrink-0">

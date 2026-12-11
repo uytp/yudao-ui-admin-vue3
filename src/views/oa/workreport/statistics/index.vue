@@ -1,7 +1,7 @@
 <template>
   <doc-alert
     title="【协作】日程、任务、计划与汇报"
-    url="https://doc.iocoder.cn/oa/collaboration/work/"
+    url=""
   />
   <el-row :gutter="20">
     <!-- 左侧部门树 -->

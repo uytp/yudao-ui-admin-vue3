@@ -1,6 +1,6 @@
 <!-- WMS 移库单 -->
 <template>
-  <doc-alert title="【单据】移库" url="https://doc.iocoder.cn/wms/order/movement/" />
+  <doc-alert title="【单据】移库" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

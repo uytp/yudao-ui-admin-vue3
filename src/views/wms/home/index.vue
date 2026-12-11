@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="WMS 手册（功能开启）" url="https://doc.iocoder.cn/wms/build/" />
+  <doc-alert title="WMS 手册（功能开启）" url="" />
 
   <div class="[--wms-card-radius:8px]">
     <div

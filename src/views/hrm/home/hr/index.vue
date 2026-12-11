@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【组织】工作台、组织架构" url="https://doc.iocoder.cn/hrm/organization/" />
+  <doc-alert title="【组织】工作台、组织架构" url="" />
 
   <div v-loading="loading">
     <div class="mb-16px text-24px text-[var(--el-text-color-primary)] leading-28px">

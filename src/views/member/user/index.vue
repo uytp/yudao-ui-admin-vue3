@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="会员用户、标签、分组" url="https://doc.iocoder.cn/member/user/" />
+  <doc-alert title="会员用户、标签、分组" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

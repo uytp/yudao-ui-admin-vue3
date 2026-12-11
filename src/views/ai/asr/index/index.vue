@@ -4,7 +4,7 @@
   <div
     class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding))] flex flex-col overflow-hidden"
   >
-    <doc-alert title="AI 语音识别" url="https://doc.iocoder.cn/ai/asr/" />
+    <doc-alert title="AI 语音识别" url="" />
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：输入（识别模型、音频、开始识别） -->
       <ContentWrap

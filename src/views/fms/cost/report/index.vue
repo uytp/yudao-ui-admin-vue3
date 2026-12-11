@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【成本】成本报表" url="https://doc.iocoder.cn/fms/cost/" />
+  <doc-alert title="【成本】成本报表" url="" />
   <ContentWrap>
     <el-form class="-mb-15px" :inline="true" label-width="68px">
       <el-form-item label="期间">

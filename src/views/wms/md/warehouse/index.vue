@@ -1,6 +1,6 @@
 <!-- WMS 仓库管理 -->
 <template>
-  <doc-alert title="【基础】仓库" url="https://doc.iocoder.cn/wms/md/warehouse/" />
+  <doc-alert title="【基础】仓库" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

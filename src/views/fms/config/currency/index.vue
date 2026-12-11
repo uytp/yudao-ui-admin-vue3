@@ -1,7 +1,7 @@
 <template>
   <doc-alert
     title="【设置】币别、科目、辅助核算、初始余额"
-    url="https://doc.iocoder.cn/fms/config/accounting/"
+    url=""
   />
   <!-- 操作工作栏 -->
   <ContentWrap>

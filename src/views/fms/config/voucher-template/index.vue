@@ -1,7 +1,7 @@
 <template>
   <doc-alert
     title="【设置】凭证字、常用摘要、凭证模板"
-    url="https://doc.iocoder.cn/fms/config/voucher/"
+    url=""
   />
   <div class="grid grid-cols-[320px_minmax(0,1fr)] gap-16px">
     <!-- 凭证模板分类 -->

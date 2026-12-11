@@ -79,7 +79,7 @@ export const useUserStore = defineStore('admin-user', {
       if (!isCurrentSession(epoch)) {
         throw new Error('登录会话已结束，丢弃过期的用户信息')
       }
-      this.permissions = new Set(userInfo.permissions || []) // 兜底为 [] https://t.zsxq.com/xCJew
+      this.permissions = new Set(userInfo.permissions || []) // 兜底为 [] 
       this.roles = userInfo.roles
       this.user = userInfo.user
       this.isSetUser = true

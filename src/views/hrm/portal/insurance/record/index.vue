@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="【社保】社保管理" url="https://doc.iocoder.cn/hrm/insurance/" />
+  <doc-alert title="【社保】社保管理" url="" />
 
   <div v-if="accessible" v-loading="loading">
     <ContentWrap>

@@ -1,6 +1,6 @@
 <!-- AI 短剧制作管理：项目、生成任务 -->
 <template>
-  <doc-alert title="AI 短剧制作" url="https://doc.iocoder.cn/ai/drama/" />
+  <doc-alert title="AI 短剧制作" url="" />
 
   <ContentWrap>
     <el-tabs v-model="activeTab">

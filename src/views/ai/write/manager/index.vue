@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="AI 写作翻译" url="https://doc.iocoder.cn/ai/write/" />
+  <doc-alert title="AI 写作翻译" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="AI 音乐生成" url="https://doc.iocoder.cn/ai/music/" />
+  <doc-alert title="AI 音乐生成" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

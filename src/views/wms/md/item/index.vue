@@ -1,6 +1,6 @@
 <!-- WMS 商品管理 -->
 <template>
-  <doc-alert title="【基础】商品、SKU、分类、品牌" url="https://doc.iocoder.cn/wms/md/item/" />
+  <doc-alert title="【基础】商品、SKU、分类、品牌" url="" />
 
   <el-row :gutter="20">
     <el-col :span="4" :xs="24">

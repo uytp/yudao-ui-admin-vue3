@@ -4,7 +4,7 @@
   <div
     class="h-[calc(100vh-var(--top-tool-height)-var(--tags-view-height)-var(--app-content-padding)-var(--app-content-padding))] flex flex-col overflow-hidden"
   >
-    <doc-alert title="AI 语音生成" url="https://doc.iocoder.cn/ai/speech/" />
+    <doc-alert title="AI 语音生成" url="" />
     <div class="min-h-0 flex flex-1 gap-16px">
       <!-- 左：合成面板 -->
       <div class="h-full w-380px flex-shrink-0">

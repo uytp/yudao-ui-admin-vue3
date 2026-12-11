@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="积木仪表盘" url="https://doc.iocoder.cn/report/jimu/" />
+  <doc-alert title="积木仪表盘" url="" />
 
   <ContentWrap :bodyStyle="{ padding: '0px' }" class="!mb-0">
     <IFrame :src="src" />

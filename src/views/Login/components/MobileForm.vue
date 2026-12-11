@@ -124,7 +124,7 @@ const loginData = reactive({
   },
   loginForm: {
     uuid: '',
-    tenantName: '芋道源码',
+    tenantName: '通用财务',
     mobileNumber: '',
     code: ''
   }

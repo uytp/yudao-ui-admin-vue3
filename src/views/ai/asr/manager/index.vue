@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="AI 语音识别" url="https://doc.iocoder.cn/ai/asr/" />
+  <doc-alert title="AI 语音识别" url="" />
 
   <ContentWrap>
     <!-- 搜索工作栏 -->

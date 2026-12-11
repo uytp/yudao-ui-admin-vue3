@@ -1,5 +1,5 @@
 <template>
-  <doc-alert title="WebSocket 实时通信" url="https://doc.iocoder.cn/websocket/" />
+  <doc-alert title="WebSocket 实时通信" url="" />
 
   <!-- 状态栏 -->
   <el-card shadow="never" class="mb-12px">
