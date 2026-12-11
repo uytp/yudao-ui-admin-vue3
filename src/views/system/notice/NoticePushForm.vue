@@ -68,7 +68,7 @@ const PUSH_MODES: {
     docUrl: '' // SSE 文档待发布，发布后确认路径
   }
 ]
-const PUSH_MODE_KEY = 'yudao.push.mode' // 上次选择的推送方式
+const PUSH_MODE_KEY = 'tycw.push.mode' // 上次选择的推送方式
 
 const message = useMessage() // 消息弹窗
 

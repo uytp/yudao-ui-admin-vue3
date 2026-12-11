@@ -17,7 +17,7 @@ coverage/
 *-debug.log*
 *-error.log*
 
-# Local overrides（.env.local 为芋道已跟踪的本地环境模式文件，保留跟踪）
+# Local overrides（.env.local 为通用财务已跟踪的本地环境模式文件，保留跟踪）
 *.local
 !.env.local
 

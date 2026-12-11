@@ -18,7 +18,7 @@ const prefixCls = getPrefixCls('echart')
 
 const appStore = useAppStore()
 
-// props 使用 withDefaults + 类型声明；接口保持芋道 options / width / height / notMerge
+// props 使用 withDefaults + 类型声明；接口保持通用财务 options / width / height / notMerge
 const props = withDefaults(
   defineProps<{
     options: EChartsOption

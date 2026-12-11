@@ -7,7 +7,7 @@
       <el-tab-pane label="我的项目" name="my" />
       <el-tab-pane label="公开广场" name="public" />
     </el-tabs>
-    <!-- 「新建项目」在我的项目的查询操作区，与芋道其它列表的新增入口一致 -->
+    <!-- 「新建项目」在我的项目的查询操作区，与通用财务其它列表的新增入口一致 -->
     <MyList v-show="activeTab === 'my'" ref="myListRef" @edit="openForm" @create="openForm()" />
     <PublicList v-show="activeTab === 'public'" ref="publicListRef" />
   </ContentWrap>

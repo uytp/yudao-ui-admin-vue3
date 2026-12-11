@@ -31,9 +31,9 @@ export default defineComponent({
   props: {
     pageSize: { type: Number, default: 10 },
     currentPage: { type: Number, default: 1 },
-    // 是否多选（芋道原有能力，源列中已有 selection 列时不重复生成）
+    // 是否多选（通用财务原有能力，源列中已有 selection 列时不重复生成）
     selection: { type: Boolean, default: false },
-    // 是否展开行（芋道原有能力，使用 expand 插槽；源列中已有 expand 列时不重复生成）
+    // 是否展开行（通用财务原有能力，使用 expand 插槽；源列中已有 expand 列时不重复生成）
     expand: { type: Boolean, default: false },
     // 是否展示表格的工具栏
     showAction: { type: Boolean, default: false },
@@ -60,13 +60,13 @@ export default defineComponent({
     loading: { type: Boolean, default: false },
     // 是否叠加索引
     reserveIndex: { type: Boolean, default: false },
-    // 对齐方式（芋道默认 center）
+    // 对齐方式（通用财务默认 center）
     align: {
       type: String,
       default: 'center',
       validator: (v: string) => ['left', 'center', 'right'].includes(v)
     },
-    // 表头对齐方式（芋道默认 center）
+    // 表头对齐方式（通用财务默认 center）
     headerAlign: {
       type: String,
       default: 'center',
@@ -239,7 +239,7 @@ export default defineComponent({
   setup(props, { attrs, emit, slots, expose }) {
     const elTableRef = ref<TableInstance>()
 
-    // 注册：第二个参数为实际的 ElTable 实例，与芋道 useTable 的 register 一致
+    // 注册：第二个参数为实际的 ElTable 实例，与通用财务 useTable 的 register 一致
     onMounted(() => {
       const tableRef = unref(elTableRef)
       emit('register', tableRef?.$parent, elTableRef.value)
@@ -608,7 +608,7 @@ export default defineComponent({
       )
     }
 
-    // 展开列：内容优先 column.slots.default，其次芋道原有的 expand 插槽
+    // 展开列：内容优先 column.slots.default，其次通用财务原有的 expand 插槽
     const renderExpandColumn = (v: TableColumn = { field: '', type: 'expand' }) => {
       const { align, headerAlign } = unref(getProps)
       return (
@@ -748,7 +748,7 @@ export default defineComponent({
             </>
           )}
           {unref(getProps).pagination ? (
-            // update by 芋艿：保持和 Pagination 组件一致
+            // update by 通用财务：保持和 Pagination 组件一致
             <ElPagination
               v-model:pageSize={pageSizeRef.value}
               v-model:currentPage={currentPageRef.value}

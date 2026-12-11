@@ -101,7 +101,7 @@ export const useTagsViewStore = defineStore('tagsView', {
     delCachedView(view?: RouteLocationNormalizedLoaded) {
       const route = view || router.currentRoute.value
       const index = findIndex<string>(this.getCachedViews, (v) => v === route.name)
-      // 需要注释，解决“标签页刷新无效”。相关案例：https://github.com/yudaocode/yudao-ui-admin-vue3/issues/180
+      // 需要注释，解决“标签页刷新无效”。相关案例：
       // for (const v of this.visitedViews) {
       //   if (v.name === route.name) {
       //     return
@@ -187,7 +187,7 @@ export const useTagsViewStore = defineStore('tagsView', {
       if (path == null && !selectedTag) return
       const isTarget = (v: RouteLocationNormalizedLoaded) => {
         if (path != null) return v.path === path
-        // 芋道同一路径、不同 query 的页面各自成 tag，当前 tag 按 fullPath 定位；没有 fullPath 的自建 tag 回退按 path
+        // 通用财务同一路径、不同 query 的页面各自成 tag，当前 tag 按 fullPath 定位；没有 fullPath 的自建 tag 回退按 path
         return selectedTag?.fullPath
           ? v.fullPath === selectedTag.fullPath
           : v.path === selectedTag?.path

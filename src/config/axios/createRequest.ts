@@ -5,7 +5,7 @@
  * 请直接从 '@/config/axios/createRequest' 导入，它不经 '@/config/axios' 再导出。
  *
  * 与默认请求（'@/config/axios'）的区别：
- * 1. 不接入芋道的认证、租户、加解密、刷新令牌、业务码与消息提示；需要时由使用方通过 beforeRequest /
+ * 1. 不接入通用财务的认证、租户、加解密、刷新令牌、业务码与消息提示；需要时由使用方通过 beforeRequest /
  *    transformResponse / onError 自行提供。
  * 2. 默认返回 response.data，而不是默认请求解包后的 data.data。
  * 3. 实例由 axios.create 创建，按 Axios 标准会继承创建时 axios.defaults 中的配置（含 headers.common），

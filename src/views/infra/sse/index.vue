@@ -175,7 +175,7 @@ const now = ref(Date.now()) // 当前时间，用于计算连接时长
 let timer: ReturnType<typeof setInterval> | undefined
 
 /** 客户端编号：每个标签页一个，保存在 sessionStorage，同一标签页重连时服务端替换旧连接 */
-const CLIENT_ID_KEY = 'yudao.sse.client-id'
+const CLIENT_ID_KEY = 'tycw.sse.client-id'
 const getClientId = () => {
   let id = sessionStorage.getItem(CLIENT_ID_KEY)
   if (!id || !/^[\w-]{1,64}$/.test(id)) {
@@ -390,7 +390,7 @@ const connect = () => {
     // 非 200 响应（例如说令牌失效、SSE 未开启）时，浏览器不会再重连
     if (eventSource.readyState === EventSource.CLOSED) {
       closeSource()
-      append('error', '连接失败，请检查登录状态，或确认已配置 yudao.sse.enable=true')
+      append('error', '连接失败，请检查登录状态，或确认已配置 tycw.sse.enable=true')
       return
     }
     status.value = 'RECONNECTING'

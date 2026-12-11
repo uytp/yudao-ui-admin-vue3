@@ -46,7 +46,7 @@
           />
         </el-select>
       </el-form-item>
-      <!-- TODO @芋艿：【后续在看】草稿、已确认、审批中、已审批、已完成、已取消； -->
+      <!-- TODO @通用财务：【后续在看】草稿、已确认、审批中、已审批、已完成、已取消； -->
       <el-form-item label="状态" prop="status">
         <el-select v-model="queryParams.status" placeholder="请选择状态" clearable class="!w-240px">
           <el-option

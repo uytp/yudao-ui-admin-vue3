@@ -194,7 +194,7 @@ const loadData = (tasks: any[]) => {
     links: []
   }
   gantt.parse(transformed)
-  // clearAll 会一并清空标记，需重新添加今天标记线（https://t.zsxq.com/kfb9f）
+  // clearAll 会一并清空标记，需重新添加今天标记线（）
   addTodayMarker()
 }
 

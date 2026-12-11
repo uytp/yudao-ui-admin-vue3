@@ -16,7 +16,7 @@ const props = withDefaults(
 
 const { getPrefixCls } = useDesign()
 
-// 顶栏（非 classic 渲染模式）中的 Logo 加 `${prefixCls}--header` 修饰类，判断按芋道布局
+// 顶栏（非 classic 渲染模式）中的 Logo 加 `${prefixCls}--header` 修饰类，判断按通用财务布局
 const prefixCls = getPrefixCls('logo')
 
 const appStore = useAppStore()

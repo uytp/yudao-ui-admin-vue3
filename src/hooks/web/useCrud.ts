@@ -13,7 +13,7 @@ import {
  * 可选的通用 CRUD 状态 hook
  *
  * - 与现有 useTable 相互独立，不替换业务中直接使用的 el-table
- * - service 的分页参数为 pageIndex / pageSize，芋道接口的 pageNo 由 service 自行适配，例如：
+ * - service 的分页参数为 pageIndex / pageSize，通用财务接口的 pageNo 由 service 自行适配，例如：
  *   list: ({ pageIndex, ...params }) => XxxApi.getXxxPage({ ...params, pageNo: pageIndex })
  * - 取消是协作式的：通过 context.signal 通知 service；service 忽略 signal 时 Promise 不必立即结束，
  *   但取消、reset 或作用域销毁后，晚到的结果与错误不再写入当前状态，也不再触发刷新

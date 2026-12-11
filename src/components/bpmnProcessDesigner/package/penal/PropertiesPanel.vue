@@ -70,7 +70,7 @@
       </el-collapse-item>
       <el-collapse-item v-if="eventRefVisible" name="eventRef" key="eventRef">
         <template #title><Icon icon="ep:comment" />消息与信号</template>
-        <!-- 相关 issue：https://github.com/YunaiV/yudao-cloud/issues/271 -->
+        <!-- 相关 issue： -->
         <EventDefinitionRef
           :business-object="elementBusinessObject"
           :type="elementType"
@@ -80,7 +80,7 @@
       <!-- 新增的时间事件配置项 -->
       <el-collapse-item v-if="timeEventVisible" name="timeEvent">
         <template #title><Icon icon="ep:timer" />时间事件</template>
-        <!-- 相关 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/ICNRW2 -->
+        <!-- 相关 issue： -->
         <TimeEventConfig :businessObject="elementBusinessObject" :key="elementId" />
       </el-collapse-item>
     </el-collapse>

@@ -66,7 +66,7 @@ const bootstrap = async (epoch: number): Promise<BootstrapResult> => {
   } catch {
     if (!isCurrentSession(epoch)) return 'stale'
     // 没有用户缓存，且加载用户信息失败时，清理本地登录状态并跳转登录页，避免页面一直 loading
-    // 详见 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/IBJ6SP
+    // 详见 issue：
     removeToken()
     deleteUserCache()
     return 'failed'
@@ -131,7 +131,7 @@ router.beforeEach(async (to, from, next) => {
       const dictStore = useDictStoreWithOut()
       const userStore = useUserStoreWithOut()
       // 异步加载字典
-      // 另外，间接 issue：https://gitee.com/yudaocode/yudao-ui-admin-vue3/issues/ID9FLI
+      // 另外，间接 issue：
       if (!dictStore.getIsSetDict) {
         dictStore.setDictMap().then()
       }
